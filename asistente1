@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Interactivo: Asistente de WhatsApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals (Stone, Sky) -->
+    <!-- Application Structure Plan: Se ha diseñado una SPA de desplazamiento vertical. Comienza con una introducción, seguida de una sección de "Componentes Clave" presentada en tarjetas para una visión general rápida. El núcleo es la sección "Flujo de Trabajo Interactivo", que transforma la lista de 6 pasos en un diagrama visual donde cada paso es clickeable para revelar detalles. Esto fomenta la exploración activa y la comprensión del proceso. Finalmente, una sección muestra los "Esquemas de Datos". Esta estructura convierte un plan técnico estático en una guía de aprendizaje interactiva, priorizando la comprensión del flujo del sistema sobre la simple lectura. -->
+    <!-- Visualization & Content Choices: 1. Componentes Clave: Se usan tarjetas (HTML/Tailwind) con iconos Unicode para informar y organizar los 5 componentes tecnológicos. 2. Flujo de Trabajo: Se representa con un diagrama interactivo (HTML/Tailwind/JS) para visualizar el proceso; al hacer clic en un paso se muestra su descripción, mejorando la comprensión. 3. Esquemas de Datos: Se utilizan bloques de código estilizados para presentar la estructura de datos de Firestore de forma clara. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .flow-step.active {
+            background-color: #0ea5e9; /* sky-500 */
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .flow-arrow {
+            color: #9ca3af; /* gray-400 */
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-sky-700">Asistente Personal de WhatsApp</h1>
+            <p class="mt-4 text-lg text-stone-600 max-w-3xl mx-auto">Una aplicación interactiva que desglosa el plan de desarrollo, la arquitectura y el flujo de trabajo de tu futuro asistente inteligente.</p>
+        </header>
+
+        <main>
+            <section id="components" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-2">Componentes Clave</h2>
+                <p class="text-center text-stone-600 mb-8">Estos son los pilares tecnológicos de Google y Meta que darán vida a tu asistente.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 text-center">
+                        <div class="text-4xl mb-4">💬</div>
+                        <h3 class="text-xl font-bold mb-2">Interfaz WhatsApp</h3>
+                        <p class="text-stone-600">Se usará la API oficial de WhatsApp Business Cloud para una comunicación segura y fiable.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 text-center">
+                        <div class="text-4xl mb-4">☁️</div>
+                        <h3 class="text-xl font-bold mb-2">Lógica y Hosting</h3>
+                        <p class="text-stone-600">Google Cloud Functions ejecutará el código del asistente sin necesidad de gestionar servidores.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 text-center">
+                        <div class="text-4xl mb-4">🧠</div>
+                        <h3 class="text-xl font-bold mb-2">Inteligencia Artificial</h3>
+                        <p class="text-stone-600">La API de Google Gemini proporcionará respuestas conversacionales y análisis de texto.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 text-center">
+                        <div class="text-4xl mb-4">🗃️</div>
+                        <h3 class="text-xl font-bold mb-2">Base de Datos</h3>
+                        <p class="text-stone-600">Firebase Firestore almacenará los recordatorios y cobros de forma persistente y en tiempo real.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border border-stone-200 text-center">
+                        <div class="text-4xl mb-4">👁️</div>
+                        <h3 class="text-xl font-bold mb-2">Procesamiento de Flyers</h3>
+                        <p class="text-stone-600">Google Vision AI extraerá el texto de las imágenes para crear recordatorios automáticamente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="workflow" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-2">Flujo de Trabajo Interactivo</h2>
+                <p class="text-center text-stone-600 mb-8">Haz clic en cada paso para entender cómo viaja la información a través del sistema, desde el mensaje del usuario hasta la notificación final.</p>
+                <div class="lg:flex lg:gap-8">
+                    <div class="flex-1 mb-8 lg:mb-0">
+                        <div id="flow-diagram" class="flex flex-col items-center">
+                            <div id="step-1" class="flow-step w-full max-w-md bg-white p-4 rounded-lg shadow-md border border-stone-200 cursor-pointer transition-all duration-300">
+                                <span class="font-bold">1. Recepción del Mensaje</span>
+                            </div>
+                            <div class="flow-arrow text-3xl my-2">↓</div>
+                            <div id="step-2" class="flow-step w-full max-w-md bg-white p-4 rounded-lg shadow-md border border-stone-200 cursor-pointer transition-all duration-300">
+                                <span class="font-bold">2. Ejecución en Cloud Functions</span>
+                            </div>
+                            <div class="flow-arrow text-3xl my-2">↓</div>
+                            <div id="step-3" class="flow-step w-full max-w-md bg-white p-4 rounded-lg shadow-md border border-stone-200 cursor-pointer transition-all duration-300">
+                                <span class="font-bold">3. Análisis de Contenido (IA)</span>
+                            </div>
+                            <div class="flow-arrow text-3xl my-2">↓</div>
+                            <div id="step-4" class="flow-step w-full max-w-md bg-white p-4 rounded-lg shadow-md border border-stone-200 cursor-pointer transition-all duration-300">
+                                <span class="font-bold">4. Almacenamiento de Datos</span>
+                            </div>
+                             <div class="flow-arrow text-3xl my-2">↓</div>
+                            <div id="step-5" class="flow-step w-full max-w-md bg-white p-4 rounded-lg shadow-md border border-stone-200 cursor-pointer transition-all duration-300">
+                                <span class="font-bold">5. Respuesta al Usuario</span>
+                            </div>
+                             <div class="flow-arrow text-3xl my-2">↓</div>
+                            <div id="step-6" class="flow-step w-full max-w-md bg-white p-4 rounded-lg shadow-md border border-stone-200 cursor-pointer transition-all duration-300">
+                                <span class="font-bold">6. Disparo de Recordatorios</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-white p-6 rounded-lg shadow-lg border border-sky-100 min-h-[250px]">
+                        <h3 id="flow-detail-title" class="text-2xl font-bold mb-4 text-sky-700">Detalles del Paso</h3>
+                        <p id="flow-detail-text" class="text-stone-600">Selecciona un paso del diagrama para ver su descripción aquí.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="schema">
+                <h2 class="text-3xl font-bold text-center mb-2">Esquemas de Datos</h2>
+                <p class="text-center text-stone-600 mb-8">Así se estructurará la información dentro de la base de datos Firebase Firestore.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold text-xl mb-2">Colección: Recordatorios</h3>
+                        <pre class="bg-stone-900 text-white p-4 rounded-lg text-sm"><code>{
+  "fecha": "2024-12-25",
+  "hora": "20:00",
+  "descripcion": "Cena de Navidad familiar",
+  "usuarioId": "whatsapp:584161197935"
+}</code></pre>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl mb-2">Colección: Cobros</h3>
+                        <pre class="bg-stone-900 text-white p-4 rounded-lg text-sm"><code>{
+  "monto": 150.75,
+  "fecha": "2024-11-30",
+  "descripcion": "Pago de servicio de internet",
+  "estado": "pendiente",
+  "usuarioId": "whatsapp:584161197935"
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-stone-200">
+            <p class="text-stone-500">Plan de desarrollo interactivo generado para el proyecto de Asistente Personal.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const steps = document.querySelectorAll('.flow-step');
+            const titleEl = document.getElementById('flow-detail-title');
+            const textEl = document.getElementById('flow-detail-text');
+
+            const details = {
+                'step-1': {
+                    title: '1. Recepción del Mensaje',
+                    text: 'Un usuario envía un mensaje de texto o una imagen (flyer) al número del asistente en WhatsApp. La API de WhatsApp Business Cloud recibe esta información de forma segura.'
+                },
+                'step-2': {
+                    title: '2. Ejecución en Cloud Functions',
+                    text: 'El mensaje recibido por WhatsApp activa una función en Google Cloud Functions. Este es el punto de entrada que orquesta todo el proceso.'
+                },
+                'step-3': {
+                    title: '3. Análisis de Contenido (IA)',
+                    text: 'Si el mensaje es texto, la API de Gemini lo procesa para entender la intención. Si es una imagen, Google Vision AI extrae el texto y luego Gemini lo interpreta para identificar datos clave como fecha, hora y evento.'
+                },
+                'step-4': {
+                    title: '4. Almacenamiento de Datos',
+                    text: 'La información relevante (un nuevo recordatorio o un registro de cobro) se guarda de manera estructurada en la base de datos Firebase Firestore para su consulta futura.'
+                },
+                'step-5': {
+                    title: '5. Respuesta al Usuario',
+                    text: 'Una vez procesada la solicitud, Cloud Functions construye un mensaje de confirmación (ej: "Recordatorio guardado") y lo envía de vuelta al usuario a través de la API de WhatsApp.'
+                },
+                'step-6': {
+                    title: '6. Disparo de Recordatorios',
+                    text: 'Una función programada en Cloud Functions se ejecuta periódicamente (ej: cada hora) para revisar la base de datos. Si encuentra un recordatorio que coincide con la fecha y hora actual, envía una notificación al usuario.'
+                }
+            };
+
+            function updateDetails(stepId) {
+                steps.forEach(s => s.classList.remove('active'));
+                const activeStep = document.getElementById(stepId);
+                if (activeStep) {
+                    activeStep.classList.add('active');
+                }
+                
+                titleEl.textContent = details[stepId].title;
+                textEl.textContent = details[stepId].text;
+            }
+
+            steps.forEach(step => {
+                step.addEventListener('click', () => {
+                    updateDetails(step.id);
+                });
+            });
+
+            updateDetails('step-1');
+        });
+    </script>
+
+</body>
+</html>
